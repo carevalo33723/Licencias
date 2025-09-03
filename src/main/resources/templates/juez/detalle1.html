@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="Layaut/index::head">
+	<meta charset="UTF-8" />
+</head>
+
+<body class="hold-transition sidebar-mini layout-fixed">
+
+
+	<div class="wrapper">
+
+		<!-- Preloader -->
+		<div class="preloader flex-column justify-content-center align-items-center">
+			<img class="animation__shake" src="/dist/img/logo-fiesta.png" alt="AdminLTELogo" height="60" width="60">
+		</div>
+		<header th:replace="Layaut/index::header"></header>
+		<aside class="main-sidebar sidebar-dark-primary elevation-4" th:replace="Layaut/index::sidebar"> </aside>
+
+
+		<!-- Content Wrapper. Contains page content -->
+		<div class="content-wrapper">
+			<!-- Content Header (Page header) -->
+			<div th:replace="Layaut/index::header1"></div>
+
+			<!-- contenido dinamico -->
+
+			<section class="content">
+				<div class="container-fluid">
+
+
+
+					<div class="card mb-4">
+						<div class="card-body">
+
+							<div class="card-header bg-primary text-white">
+
+								
+
+							</div>
+							<div class="card-body">
+								<table id="exampleDetalle" class="table table-bordered table-striped">
+									
+									<thead>
+										
+										<tr>
+											<div> <h1>tabla principal</h1></div>
+											<th>N°</th>
+											<th>Candidata</th>
+											<th th:each="item : ${items}" th:text="${item.nombre}"></th>
+											<th>Total</th>
+											
+											
+											<!--<th>Totales</th>-->
+
+										</tr>
+									</thead>
+									<tbody>
+										<tr th:each="dto : ${resumen}">
+            <td th:text="${dto.numero}"></td>
+            <td th:text="${dto.candidata}"></td>
+            <td th:text="${dto.nota1}"></td>
+            <td th:text="${dto.nota2}"></td>
+            <td th:text="${dto.nota3}"></td>
+            <td th:text="${dto.total}"></td>
+        </tr>
+									</tbody>
+								</table>
+						
+
+								<a th:href="@{/juez/principal}" class="btn btn-secondary">Volver</a>
+							</div>
+						</div>
+
+
+
+					</div>
+					<!-- /.container-fluid -->
+				</div>
+
+			</section>
+			<!-- /.fin de contenido -->
+		</div>
+
+
+
+
+		<footer th:replace="Layaut/index::footer"></footer>
+
+		<!-- Control Sidebar -->
+		<aside class="control-sidebar control-sidebar-dark">
+			<!-- Control sidebar content goes here -->
+		</aside>
+		<!-- /.control-sidebar -->
+	</div>
+	<!-- ./wrapper -->
+	<script>
+$(document).ready(function () {
+    $('#exampleDetalle').DataTable({
+        dom: 'Bfrtip',
+        buttons: [
+            {
+                extend: 'copy',
+                title: 'Listado de puntaje por jurado',
+                messageTop: 'Evaluaciones del jurado: [[${jurado.nombre}]]'
+            },
+            {
+                extend: 'csv',
+                messageTop: 'Evaluaciones del jurado: [[${jurado.nombre}]]'
+            },
+            {
+                extend: 'excel',
+                messageTop: 'Evaluaciones del jurado: [[${jurado.nombre}]]'
+            },
+            {
+                extend: 'pdf',
+                title: 'Listado de puntaje por jurado',
+                messageTop: 'Evaluaciones del jurado: [[${jurado.nombre}]] [[${jurado.apellido}]] - Actividad: [[${actividad.nombre}]]'
+
+
+            },
+            {
+                extend: 'print',
+                title: 'Listado de puntaje por jurado',
+                messageTop: 'Evaluaciones del jurado: [[${jurado.nombre}]] [[${jurado.apellido}]] - Actividad: [[${actividad.nombre}]]'
+
+
+            }
+        ]
+    });
+});
+
+</script>
+
+</body>
+
+</html>

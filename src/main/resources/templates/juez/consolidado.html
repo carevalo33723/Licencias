@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="Layaut/index::head">
+	<meta charset="UTF-8" />
+</head>
+
+<body class="hold-transition sidebar-mini layout-fixed">
+
+
+	<div class="wrapper">
+
+		<!-- Preloader -->
+		<div class="preloader flex-column justify-content-center align-items-center">
+			<img class="animation__shake" src="/dist/img/logo-fiesta.png" alt="AdminLTELogo" height="60" width="60">
+		</div>
+		<header th:replace="Layaut/index::header"></header>
+		<aside class="main-sidebar sidebar-dark-primary elevation-4" th:replace="Layaut/index::sidebar"> </aside>
+
+
+		<!-- Content Wrapper. Contains page content -->
+		<div class="content-wrapper">
+			<!-- Content Header (Page header) -->
+			<div th:replace="Layaut/index::header1"></div>
+
+			<!-- contenido dinamico -->
+
+			<section class="content">
+				<div class="container-fluid">
+
+
+
+					<div class="card mb-4">
+						<div class="card-body">
+
+							<div class="card-header bg-primary text-white">
+
+
+
+							</div>
+							<div class="card-body">
+								<table id="exampleDetalle" class="table table-bordered table-striped">
+
+									<thead>
+
+										<tr>
+											<div>
+												<h1>CONSOLIDADO DE ELECCION</h1>
+											</div>
+											<th>N°</th>
+											<th>Candidata</th>
+											<th th:each="jurado : ${jurados}" th:text="${jurado.nombre}"></th>
+											<th>Total</th>
+
+
+											<!--<th>Totales</th>-->
+
+										</tr>
+									</thead>
+									<tbody>
+										<tr th:each="dto, iter : ${consolidado}">
+											<td th:text="${iter.index + 1}"></td>
+											<td th:text="${dto.candidata}"></td>
+											<td th:each="jurado : ${jurados}"
+												th:text="${dto.notasPorJurado[jurado.nombre]} ?: 0"></td>
+											<td th:text="${dto.total}"></td>
+										</tr>
+									</tbody>
+								</table>
+
+
+								<a th:href="@{/juez/principal}" class="btn btn-secondary">Volver</a>
+							</div>
+						</div>
+
+
+
+					</div>
+					<!-- /.container-fluid -->
+				</div>
+
+			</section>
+			<!-- /.fin de contenido -->
+		</div>
+
+
+
+
+		<footer th:replace="Layaut/index::footer"></footer>
+
+		<!-- Control Sidebar -->
+		<aside class="control-sidebar control-sidebar-dark">
+			<!-- Control sidebar content goes here -->
+		</aside>
+		<!-- /.control-sidebar -->
+	</div>
+	<!-- ./wrapper -->
+	<script>
+$(document).ready(function () {
+    $('#exampleDetalle').DataTable({
+        dom: 'Bfrtip',
+        buttons: [
+            { extend: 'copy', title: 'Listado de puntaje por jurado' },
+            { extend: 'csv' },
+            { extend: 'excel' },
+            { extend: 'pdf', title: 'Listado de puntaje por jurado', orientation: 'landscape', pageSize: 'A4' },
+            {
+                extend: 'print',
+                title: 'Listado de puntaje por jurado',
+                customize: function (win) {
+                    // 1️⃣ Forzar horizontal
+                    var css = '@page { size: landscape; margin: 10mm; }',
+                        head = win.document.head || win.document.getElementsByTagName('head')[0],
+                        style = win.document.createElement('style');
+
+                    style.type = 'text/css';
+                    style.media = 'print';
+
+                    if (style.styleSheet) {
+                        style.styleSheet.cssText = css;
+                    } else {
+                        style.appendChild(win.document.createTextNode(css));
+                    }
+                    head.appendChild(style);
+
+                    // 2️⃣ Ajustar tamaño de fuente y tabla
+                    $(win.document.body)
+                        .css('font-size', '10pt')   // tamaño general de fuente
+                        .find('table')
+                        .addClass('compact')        // clase compacta de DataTables
+                        .css('font-size', '9pt')    // tamaño de fuente de la tabla
+                        .css('width', '100%');      // ancho completo
+
+                    // 3️⃣ Ajustar ancho de columnas proporcionalmente
+                    $(win.document.body).find('table th, table td').css({
+                        'white-space': 'nowrap',     // evitar quiebres de palabra
+                        'padding': '4px 6px'
+                    });
+                }
+            }
+        ]
+    });
+});
+</script>
+
+
+
+</body>
+
+</html>
